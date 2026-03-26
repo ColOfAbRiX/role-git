@@ -1,0 +1,3 @@
+---
+# Git role variables
+# No specific variables needed as package name 'git' works for all supported OS

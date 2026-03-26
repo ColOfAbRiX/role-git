@@ -1,0 +1,36 @@
+---
+# Git package installation settings
+git_packages:
+  - git
+
+# System-wide git configuration
+git_system_config_enable: true
+git_system_config:
+  core:
+    autocrlf: input
+    excludesfile: ~/.gitignore_global
+  color:
+    ui: auto
+  pull:
+    rebase: false
+  init:
+    defaultBranch: main
+
+# Per-user git configuration
+git_users: []
+# Example:
+# git_users:
+#   - username: alice
+#     gitconfig:
+#       user:
+#         name: "Alice Smith"
+#         email: "alice@example.com"
+#       core:
+#         editor: vim
+#   - username: bob
+#     gitconfig:
+#       user:
+#         name: "Bob Johnson"
+#         email: "bob@example.com"
+#       core:
+#         autocrlf: true

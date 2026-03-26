@@ -1,0 +1,4 @@
+---
+# Variables for Debian/Ubuntu systems
+git_packages:
+  - git

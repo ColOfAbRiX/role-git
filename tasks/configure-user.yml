@@ -1,0 +1,38 @@
+---
+- name: Ensure user home directory exists
+  file:
+    path: "/home/{{ git_user.username }}"
+    state: directory
+    mode: 0755
+  when: git_user.username != 'root'
+
+- name: Create per-user git configuration
+  template:
+    src: "gitconfig_user.j2"
+    dest: "/home/{{ git_user.username }}/.gitconfig"
+    mode: 0644
+  when:
+    - git_user.gitconfig is defined
+    - git_user.username != 'root'
+
+- name: Create per-user git configuration for root
+  template:
+    src: "gitconfig_user.j2"
+    dest: "/root/.gitconfig"
+    mode: 0644
+  when:
+    - git_user.gitconfig is defined
+    - git_user.username == 'root'
+
+- name: Set ownership of git configuration file
+  file:
+    path: "{{ item }}"
+    owner: "{{ git_user.username }}"
+    group: "{{ git_user.username }}"
+    mode: 0644
+  loop:
+    - "/home/{{ git_user.username }}/.gitconfig"
+    - "/root/.gitconfig"
+  when:
+    - git_user.gitconfig is defined
+    - item is file

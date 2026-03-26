@@ -1,0 +1,33 @@
+---
+- name: Load OS-specific variables
+  include_vars: "{{ lookup('first_found', params) }}"
+  vars:
+    params:
+      files:
+        - 'vars-{{ ansible_facts.os_family | lower }}.yml'
+        - 'vars-{{ ansible_facts.distribution | lower }}.yml'
+      paths:
+        - '{{ role_path }}/vars'
+        - 'vars'
+
+- include_tasks: setup-redhat.yml
+  when: ansible_facts.os_family == 'RedHat'
+
+- include_tasks: setup-debian.yml
+  when: ansible_facts.os_family == 'Debian'
+
+- name: Configure system-wide git configuration
+  template:
+    src: "gitconfig_system.j2"
+    dest: /etc/gitconfig
+    mode: 0644
+  when:
+    - git_system_config_enable | bool
+    - git_system_config is defined
+
+- name: Configure per-user git configuration
+  include_tasks: configure-user.yml
+  loop: "{{ git_users }}"
+  loop_control:
+    loop_var: git_user
+  when: git_users | length > 0

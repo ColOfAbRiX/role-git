@@ -1,0 +1,4 @@
+---
+# Variables for RedHat family systems (RHEL, CentOS, Fedora)
+git_packages:
+  - git
