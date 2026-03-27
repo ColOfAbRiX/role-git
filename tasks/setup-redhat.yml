@@ -3,3 +3,4 @@
   package:
     name: "{{ git_packages }}"
     state: present
+  tags: git

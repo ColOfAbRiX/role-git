@@ -9,14 +9,13 @@
       paths:
         - '{{ role_path }}/vars'
         - 'vars'
+  tags: git
 
-- include_tasks: setup-redhat.yml
-  when: ansible_facts.os_family == 'RedHat'
-
-- include_tasks: setup-debian.yml
-  when: ansible_facts.os_family == 'Debian'
+- include_tasks: "setup-{{ ansible_facts.os_family | lower }}.yml"
+  tags: git
 
 - name: Configure system-wide git configuration
+  become: true
   template:
     src: "gitconfig_system.j2"
     dest: /etc/gitconfig
@@ -24,10 +23,14 @@
   when:
     - git_system_config_enable | bool
     - git_system_config is defined
+  tags: git
 
 - name: Configure per-user git configuration
   include_tasks: configure-user.yml
   loop: "{{ git_users }}"
   loop_control:
     loop_var: git_user
-  when: git_users | length > 0
+  when: git_users | length > 0 and
+        git_user.gitconfig is defined and
+        git_user.username != 'root'
+  tags: git
