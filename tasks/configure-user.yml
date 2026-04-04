@@ -4,13 +4,12 @@
   getent:
     database: passwd
     key: "{{ git_user.username }}"
-  register: user_info
   tags: git
 
 - name: Create per-user git configuration
   template:
     src: "gitconfig_user.j2"
-    dest: "{{ user_info.getent_passwd[git_user.username][4] }}/.gitconfig"
+    dest: "{{ getent_passwd[git_user.username][4] }}/.gitconfig"
     owner: "{{ git_user.username }}"
     group: "{{ git_user.username }}"
     mode: 0644

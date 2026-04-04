@@ -14,15 +14,17 @@
 - include_tasks: "setup-{{ ansible_facts.os_family | lower }}.yml"
   tags: git
 
+- ansible.builtin.set_fact:
+    git_system_config: "{{ default_git_system_config | combine(git_system_config, recursive=True) }}"
+  tags: git
+
 - name: Configure system-wide git configuration
   become: true
   template:
     src: "gitconfig_system.j2"
     dest: /etc/gitconfig
     mode: 0644
-  when:
-    - git_system_config_enable | bool
-    - git_system_config is defined
+  when: git_system_config | default({}) != {}
   tags: git
 
 - name: Configure per-user git configuration

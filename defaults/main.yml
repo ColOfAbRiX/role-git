@@ -1,11 +1,8 @@
 ---
-# Git package installation settings
-git_packages:
-  - git
 
 # System-wide git configuration
-git_system_config_enable: true
-git_system_config:
+git_system_config: {}
+default_git_system_config:
   core:
     autocrlf: input
     excludesfile: ~/.gitignore_global
