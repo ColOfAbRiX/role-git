@@ -1,12 +1,8 @@
 ---
-dependencies: []
-
 galaxy_info:
-  role_name: git
-  author: Your Name
-  description: Git version control software installer with system-wide and per-user config templates
-  company: ""
-  license: "MIT"
+  author: Fabrizio Colonna <colofabrix@tin.it>
+  description: Git version control system installation with system-wide and per-user configuration
+  license: MIT
   min_ansible_version: "2.10"
   platforms:
     - name: Ubuntu
@@ -18,12 +14,11 @@ galaxy_info:
     - name: EL
       versions:
         - all
-    - name: Fedora
-      versions:
-        - all
   galaxy_tags:
     - development
     - system
     - git
     - vcs
     - configuration
+
+dependencies: []

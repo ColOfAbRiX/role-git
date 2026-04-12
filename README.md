@@ -80,4 +80,4 @@ MIT
 
 ## Author Information
 
-This role was created as part of the ansible-wsl project.
+Fabrizio Colonna <colofabrix@tin.it>
