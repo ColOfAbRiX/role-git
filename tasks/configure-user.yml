@@ -6,7 +6,7 @@
     key: "{{ git_user.username }}"
   tags: git
 
-- name: Create per-user git configuration
+- name: Create per-user GIT configuration
   template:
     src: "gitconfig_user.j2"
     dest: "{{ getent_passwd[git_user.username][4] }}/.gitconfig"

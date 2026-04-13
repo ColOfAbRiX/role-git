@@ -1,5 +1,5 @@
 ---
-- name: Ensure git is installed
+- name: "Ensure GIT is installed"
   apt:
     name: "{{ git_packages }}"
     state: present

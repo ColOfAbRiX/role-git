@@ -1,24 +1,27 @@
 ---
-- name: Load OS-specific variables
-  include_vars: "{{ lookup('first_found', params) }}"
+- name: "Load Variables"
+  ansible.builtin.include_vars: "{{ lookup('first_found', files) }}"
   vars:
-    params:
-      files:
-        - 'vars-{{ ansible_facts.os_family | lower }}.yml'
-        - 'vars-{{ ansible_facts.distribution | lower }}.yml'
-      paths:
-        - '{{ role_path }}/vars'
-        - 'vars'
+    files:
+      - "vars/vars-{{ ansible_distribution | lower }}-{{ ansible_distribution_major_version }}.yml"
+      - "vars/vars-{{ ansible_distribution | lower }}.yml"
+      - "vars/vars-{{ ansible_os_family | lower }}.yml"
   tags: git
 
-- include_tasks: "setup-{{ ansible_facts.os_family | lower }}.yml"
+- name: "Run Environment Tasks"
+  ansible.builtin.include_tasks: "{{ lookup('first_found', files) }}"
+  vars:
+    files:
+      - "tasks/tasks-{{ ansible_distribution | lower }}-{{ ansible_distribution_major_version | lower }}.yml"
+      - "tasks/tasks-{{ ansible_distribution | lower }}.yml"
+      - "tasks/tasks-{{ ansible_os_family | lower }}.yml"
   tags: git
 
 - ansible.builtin.set_fact:
     git_system_config: "{{ default_git_system_config | combine(git_system_config, recursive=True) }}"
   tags: git
 
-- name: Configure system-wide git configuration
+- name: Configure system-wide GIT configuration
   become: true
   template:
     src: "gitconfig_system.j2"
@@ -27,7 +30,7 @@
   when: git_system_config | default({}) != {}
   tags: git
 
-- name: Configure per-user git configuration
+- name: Configure per-user GIT configuration
   include_tasks: configure-user.yml
   loop: "{{ git_users }}"
   loop_control:
