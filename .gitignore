@@ -1,4 +1,9 @@
-*.retry
-*/__pycache__
-*.pyc
+__pycache__/
 .cache
+.gradle/
+.history/
+.metals/
+.vscode/
+*.pyc
+*.retry
+*.retry
